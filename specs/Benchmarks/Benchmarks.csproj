@@ -15,9 +15,7 @@
   </ItemGroup>
   
   <ItemGroup>
-    <None Update="nuget.config">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
+    <None Update="NuFet.config" CopyToOutputDirectory="Always" />
   </ItemGroup>
 
 </Project>

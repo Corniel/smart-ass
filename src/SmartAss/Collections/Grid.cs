@@ -141,21 +141,39 @@ public partial class Grid<T> : IEnumerable<KeyValuePair<Point, T>>
 
     [Pure]
     private T Get(Point p)
+        => TryGet(p, out var value)
+            ? value
+            : throw new NotOnGrid(p);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private bool TryGet(Point p, out T value)
     {
-        try
-        {
-            return elements[p.Y][p.X];
-        }
-        catch (IndexOutOfRangeException) { throw new NotOnGrid(p); }
+        value = default!;
+
+        if (p.Y < 0 || p.Y >= elements.Length) return false;
+        var y = elements[p.Y];
+
+        if (p.X < 0 || p.X >= y.Length) return false;
+
+        value = y[p.X];
+        return true;
     }
 
     private void Set(Point p, T value)
     {
-        try
-        {
-            elements[p.Y][p.X] = value;
-        }
-        catch (IndexOutOfRangeException) { throw new NotOnGrid(p); }
+        if (!TrySet(p, value)) throw new NotOnGrid(p);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private bool TrySet(Point p, T value)
+    {
+        if (p.Y < 0 || p.Y >= elements.Length) return false;
+        var y = elements[p.Y];
+
+        if (p.X < 0 || p.X >= y.Length) return false;
+
+        y[p.X] = value;
+        return true;
     }
 
     [Pure]

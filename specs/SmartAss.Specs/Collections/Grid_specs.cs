@@ -263,3 +263,45 @@ public class Flip
     }
 
 }
+
+public class Is
+{
+    [Test]
+    public void True_for_same_value_on_map()
+    {
+        var grid = new Grid<int>(
+        [
+            [1, 2],
+            [3, 4],
+        ]);
+
+        grid.Is(4, (1,1)).Should().BeTrue();
+    }
+
+    [Test]
+    public void False_for_different_value_on_map()
+    {
+        var grid = new Grid<int>(
+        [
+            [1, 2],
+            [3, 4],
+        ]);
+
+        grid.Is(42, (1, 1)).Should().BeFalse();
+    }
+
+    [TestCase("(0, -1)")]
+    [TestCase("(-1, 0)")]
+    [TestCase("(1, 2)")]
+    [TestCase("(2, 1)")]
+    public void False_for_not_on_map(Point point)
+    {
+        var grid = new Grid<int>(
+        [
+            [1, 2],
+            [3, 4],
+        ]);
+
+        grid.Is(4, point).Should().BeFalse();
+    }
+}
